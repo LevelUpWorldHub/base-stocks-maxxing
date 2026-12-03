@@ -8,7 +8,7 @@ import { createHash, createPublicKey, generateKeyPairSync, sign, verify, type Ke
 
 /** Canonical JSON: object keys sorted recursively, so the same intent always hashes the same. */
 export const canonical = (o: unknown): string =>
-  JSON.stringify(o, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b))) : v));
+  JSON.stringify(o, (_k, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) : v));
 
 export const sha256Hex = (s: string) => createHash("sha256").update(s).digest("hex");
 export const hashIntent = (intent: unknown) => sha256Hex(canonical(intent));

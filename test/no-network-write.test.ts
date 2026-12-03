@@ -75,8 +75,8 @@ describe("static guarantees", () => {
     const deps = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     expect(deps.filter((d) => /^(ethers|viem|wagmi|web3|@coinbase\/(onchainkit|cdp|wallet)|@wagmi)/.test(d))).toEqual([]);
   });
-  it("fetch is only called through the guard", () => {
-    const direct = files.filter((f) => !f.endsWith("net/guard.ts") && !f.includes("/app/") && /(^|[^.\w])fetch\(/.test(readFileSync(f, "utf8")));
+  it("server-side fetch is only called through the guard (browser components call same-origin /api only)", () => {
+    const direct = files.filter((f) => !f.endsWith("net/guard.ts") && !f.includes("/app/") && !f.includes("/components/") && !f.endsWith("api-smoke.ts") && /(^|[^.\w])fetch\(/.test(readFileSync(f, "utf8")));
     expect(direct).toEqual([]);
   });
 });

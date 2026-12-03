@@ -7,3 +7,9 @@ node_modules/
 dist/
 .next/
 __pycache__/
+# local runtime state (simulated ledger, approver keys) - never commit
+.data/
+.keys/
+*.tsbuildinfo
+next-env.d.ts
+.vercel

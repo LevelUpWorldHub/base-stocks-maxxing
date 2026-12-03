@@ -26,6 +26,15 @@ jobs:
           npm ci || npm install
           npm run lint --if-present
           npm test --if-present
+      - name: Node build + offline demo (no keys, no network writes)
+        if: hashFiles('package.json') != ''
+        env:
+          LLM_PROVIDER: mock
+          DATA_MODE: snapshot
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm run build --if-present
+          npm run demo --if-present
       - uses: actions/setup-python@v5
         if: hashFiles('requirements.txt', 'pyproject.toml') != ''
         with:

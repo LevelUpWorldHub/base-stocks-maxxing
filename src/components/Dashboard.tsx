@@ -229,7 +229,7 @@ export default function Dashboard() {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error);
       setProposals((ps) => [d.proposal, ...ps.map((x) => (x.intentHash === p.intentHash ? { ...x, status: "superseded" as const } : x))]);
-      say(`r${d.proposal.revision}: multiplier corrected, new hash ${d.proposal.intentHash.slice(0, 12)}…, status ${d.proposal.status}`);
+      say(`r${d.proposal.intent.revision}: multiplier corrected, new hash ${d.proposal.intentHash.slice(0, 12)}…, status ${d.proposal.status}`);
     } catch (e) {
       setErr((e as Error).message);
     } finally {
